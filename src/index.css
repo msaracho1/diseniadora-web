@@ -134,6 +134,7 @@ main > header:not(.project-header) h1 {
 }
 .project-header.much-music,
 .project-header.potencia-bernarda { height: clamp(138px, 23.26vw, 335px); }
+.project-header.sombra,
 .project-header.raid { height: clamp(138px, 21.94444vw, 316px); }
 .detail video[loop] { max-height: none; }
 .detail video[loop]::-webkit-media-controls-start-playback-button { display: none; }

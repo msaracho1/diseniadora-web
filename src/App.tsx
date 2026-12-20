@@ -36,9 +36,9 @@ function LoopVideo({ src, poster, label }: { src: string; poster?: string; label
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
-  const loopVideos = id === 'much-music' || id === 'guardianes'
+  const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
   const bernarda = id === 'potencia-bernarda' && media.length > 0
-  const showHeader = bernarda || ['guardianes', 'much-music', 'raid'].includes(id)
+  const showHeader = bernarda || loopVideos || id === 'raid'
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
