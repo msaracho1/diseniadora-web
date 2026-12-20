@@ -44,28 +44,67 @@ function GalleryFilters({ active, select }: { active: Filter | null; select: (ke
   )
 }
 
-function LoopVideo({ src, poster, label }: { src: string; poster?: string; label: string }) {
-  const ref = useRef<HTMLVideoElement>(null)
+// Reserve space before posters and images load so distant clips stay offscreen.
+const loopLayouts: Record<string, string[]> = {
+  'much-music': ['1920/2616', '1920/380', '1920/1452', '1920/1452', '1920/1452', '1920/2500'],
+  guardianes: ['1440/1080', '1440/1141', '1440/2040', '1440/1618'],
+  sombra: ['4/3', '4/3', '4/3', '4/3', '1440/420', '4/3', '1440/2178'],
+}
 
+function useLoopVideos(id: string) {
+  const ref = useRef<HTMLElement>(null)
   useEffect(() => {
-    const video = ref.current
-    if (!video) return
+    const videos = Array.from(ref.current!.querySelectorAll<HTMLVideoElement>('video[loop]'))
+    if (!videos.length) return
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        video.pause()
-        return
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    const visible = new Set<HTMLVideoElement>()
+    function load(video: HTMLVideoElement) {
+      if (!video.src) video.src = video.dataset.src!
+    }
+
+    function preloadNext() {
+      if (connection?.saveData || document.hidden) return
+      // Wait for visible clips to start before sharing their bandwidth.
+      if ([...visible].some(video => video.paused || video.readyState < 3)) return
+      const last = videos.findLastIndex(video => visible.has(video))
+      if (last >= 0 && videos[last + 1]) load(videos[last + 1])
+    }
+
+    const playback = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement
+        if (entry.intersectionRatio >= 0.001) {
+          visible.add(video)
+          load(video)
+          video.play().catch(() => { /* Keep the poster if autoplay is blocked. */ })
+        } else {
+          visible.delete(video)
+          video.pause()
+        }
       }
-      if (!video.src) video.src = src
-      video.play().catch(() => {
-        // Keep the poster visible if the browser blocks autoplay.
-      })
-    }, { rootMargin: '200px 0px' })
-    observer.observe(video)
-    return () => observer.disconnect()
-  }, [src])
+      preloadNext()
+    }, { threshold: 0.001 })
 
-  return <video ref={ref} poster={poster} muted loop playsInline aria-label={label} />
+    // Projects with introductory images can warm up their first clip while scrolling.
+    const approach = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !connection?.saveData) {
+        load(videos[0])
+        approach.disconnect()
+      }
+    }, { rootMargin: '0px 0px 800px' })
+    approach.observe(videos[0])
+    for (const video of videos) {
+      video.addEventListener('playing', preloadNext)
+      playback.observe(video)
+    }
+    return () => {
+      approach.disconnect()
+      playback.disconnect()
+      for (const video of videos) video.removeEventListener('playing', preloadNext)
+    }
+  }, [id])
+  return ref
 }
 
 const mutantesPages = [
@@ -96,13 +135,13 @@ const detailTitles: Record<string, string> = {
 function Detail({ project, query }: { project: Project; query: string }) {
   const { id, title, category } = project
   const media = projectMedia(id)
-  const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
+  const detailRef = useLoopVideos(id)
   const posterAlt = posterDescriptions[id]
   const singlePoster = posterAlt && media.length === 1
   const inset = ['daze', 'scholas', 'kantuta', 'herencia', 'snowball'].includes(id)
   const back = `./${query}#${id}`
   return (
-    <main className={inset ? 'detail inset' : 'detail'} data-project={id}>
+    <main ref={detailRef} className={inset ? 'detail inset' : 'detail'} data-project={id}>
       <a className="close" href={back} aria-label="Volver a la galería">×</a>
       <header className={`project-header ${id}`}>
         <h1>{detailTitles[id] ?? title} <Arrow /></h1>
@@ -143,9 +182,13 @@ function Detail({ project, query }: { project: Project; query: string }) {
           return <img key={src} src={src} width={width} height={height} alt={alt}
             loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
         }
-        if (!video) return <img key={src} src={src} alt={`${title} — ${category}`} />
+        const aspectRatio = loopLayouts[id]?.[index]
+        if (!video) return <img key={src} style={{ aspectRatio }} src={src} alt={`${title} — ${category}`} />
         const label = `${title} — Video ${index + 1}`
-        if (loopVideos) return <LoopVideo key={src} src={src} poster={poster} label={label} />
+        if (loopLayouts[id]) return (
+          <video key={src} style={{ aspectRatio }} data-src={src} poster={poster}
+            preload="auto" muted loop playsInline aria-label={label} />
+        )
         return (
           <video key={src} src={src} poster={poster} playsInline preload="metadata" controls aria-label={label}>
             <a href={src}>Descargar video</a>
