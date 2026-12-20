@@ -12,9 +12,16 @@ type Project = typeof projects[number]
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
+  const guardianes = id === "guardianes"
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
+      {guardianes && (
+        <header className="guardianes-header">
+          <h1>{title} | Juego de mesa ↘</h1>
+          <img src="./herramientas.png" alt="After Effects, Photoshop e Illustrator" />
+        </header>
+      )}
       {(!media.length || media[0].video) && (
         <article>
           <h1>{title} ↘</h1>

@@ -73,7 +73,7 @@ article img { max-width: 830px; margin: auto; }
 }
 
 /* El archivo original incluye la franja estática debajo del título. */
-header h1 {
+main > header:not(.guardianes-header) h1 {
   aspect-ratio: 1440 / 241;
   overflow: hidden;
 }
@@ -115,4 +115,20 @@ header h1 {
   .ribbon { overflow-x: auto; }
   .ribbon-track { animation: none; }
   .ribbon-group[aria-hidden="true"] { display: none; }
+}
+
+.guardianes-header {
+  box-sizing: border-box;
+  height: clamp(138px, 21.6vw, 311px);
+  padding: min(8.26vw, 119px) 14% 0 5.9%;
+}
+.guardianes-header h1 {
+  aspect-ratio: auto;
+  font-size: clamp(19px, 3.1vw, 45px);
+  line-height: 1.1;
+  font-weight: 600;
+}
+.guardianes-header img {
+  width: clamp(115px, 15.5vw, 223px);
+  margin-top: min(1.8vw, 26px);
 }
