@@ -84,6 +84,19 @@ function Detail({ project }: { project: Project }) {
         </article>
       )}
       {media.map(({ src, video, poster }, index) => {
+        if (id === 'recursive') {
+          if (!video) return (
+            <div key={src} className="recursive-cover">
+              <img src={src} alt="Recursive Type — Arrow Type y Stephen Nixon" />
+            </div>
+          )
+          return (
+            <div key={src} className="recursive-stage" style={{ backgroundImage: `url("${media[0].src}")` }}>
+              <video src={src} poster={poster} controls playsInline preload="metadata"
+                aria-label="Recursive Type, animación tipográfica con sonido" />
+            </div>
+          )
+        }
         if (singlePoster && !video) return (
           <a key={src} className="poster-link" href={src} target="_blank" rel="noopener"
             aria-label={`Ampliar la lámina de ${title} en otra pestaña`}>
