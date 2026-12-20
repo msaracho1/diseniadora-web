@@ -36,7 +36,7 @@ function LoopVideo({ src, poster, label }: { src: string; poster?: string; label
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
-  const muchMusic = id === 'much-music'
+  const loopVideos = id === 'much-music' || id === 'guardianes'
   const bernarda = id === 'potencia-bernarda' && media.length > 0
   const showHeader = bernarda || ['guardianes', 'much-music', 'raid'].includes(id)
   return (
@@ -64,7 +64,7 @@ function Detail({ project }: { project: Project }) {
         )
         if (!video) return <img key={src} src={src} alt={`${title} — ${category}`} />
         const label = `${title} — Video ${index + 1}`
-        if (muchMusic) return <LoopVideo key={src} src={src} poster={poster} label={label} />
+        if (loopVideos) return <LoopVideo key={src} src={src} poster={poster} label={label} />
         return (
           <video key={src} src={src} playsInline preload="metadata" controls aria-label={label}>
             <a href={src}>Descargar video</a>
