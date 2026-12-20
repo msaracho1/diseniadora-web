@@ -19,6 +19,17 @@ export const projects = [
   ['expediente-marta', 'Expediente Marta', 'Animación e Ilustración'],
 ].map(([id, title, category]) => ({ id, title, category }))
 
-export const details = import.meta.glob<string>('./proyectos/*.{png,jpg,jpeg,webp}', {
+const files = import.meta.glob<string>('./proyectos/*.{png,jpg,jpeg,webp,mp4,webm}', {
   eager: true, query: '?url', import: 'default',
 })
+
+export function projectMedia(id: string) {
+  return Object.entries(files)
+    .flatMap(([path, src]) => {
+      const match = path.match(/^\.\/proyectos\/(.+?)(?:\.(\d+))?\.(\w+)$/)
+      if (!match || match[1] !== id) return []
+      const video = ['mp4', 'webm'].includes(match[3])
+      return [{ src, video, order: Number(match[2] ?? 0) }]
+    })
+    .sort((a, b) => a.order - b.order || Number(a.video) - Number(b.video))
+}

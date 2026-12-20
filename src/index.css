@@ -36,6 +36,7 @@ h3 { font-size: 1.1em; font-weight: 500; }
 }
 .card:is(:hover,:focus-visible) span, .back:hover { background: #ff92de; color: black; }
 .detail { position: relative; }
+.detail video { display: block; width: 100%; max-height: 90vh; object-fit: contain; }
 .close {
   position: absolute;
   top: min(9.6vw,138px);

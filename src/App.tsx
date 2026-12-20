@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react"
 import '@fontsource-variable/montserrat'
-import { details, projects } from './projects'
+import { projectMedia, projects } from './projects'
 
 const categories = [
   "Identidad Visual", "Diseño UX/UI", "Animación", "Redes Sociales",
@@ -11,17 +11,25 @@ type Project = typeof projects[number]
 
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
-  const image = Object.entries(details).find(([path]) => path.startsWith(`./proyectos/${id}.`))?.[1]
+  const media = projectMedia(id)
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
-      {image ? <img src={image} alt={`${title} — ${category}`} /> : (
+      {(!media.length || media[0].video) && (
         <article>
           <h1>{title} ↘</h1>
           <p>{category}</p>
-          <img src={`./portadas/${id}.webp`} alt={title} />
+          {!media.length && <img src={`./portadas/${id}.webp`} alt={title} />}
         </article>
       )}
+      {media.map(({ src, video }, index) => video ? (
+        <video key={src} src={src} controls playsInline preload="metadata"
+          aria-label={`${title} — Video ${index + 1}`}>
+          <a href={src}>Descargar video</a>
+        </video>
+      ) : (
+        <img key={src} src={src} alt={`${title} — ${category}`} />
+      ))}
       <a className="back" href={`./#${id}`}>↑ Volver a la galería</a>
     </main>
   )
