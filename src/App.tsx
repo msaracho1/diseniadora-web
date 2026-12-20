@@ -112,7 +112,7 @@ function Detail({ project }: { project: Project }) {
         const label = `${title} — Video ${index + 1}`
         if (loopVideos) return <LoopVideo key={src} src={src} poster={poster} label={label} />
         return (
-          <video key={src} src={src} playsInline preload="metadata" controls aria-label={label}>
+          <video key={src} src={src} poster={poster} playsInline preload="metadata" controls aria-label={label}>
             <a href={src}>Descargar video</a>
           </video>
         )
