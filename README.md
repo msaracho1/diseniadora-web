@@ -11,10 +11,7 @@ Para completar cada detalle exportá el frame completo de Figma a 1440 px de anc
 Don Satur y Recursive ya tienen su frame. Hasta que llegue cada imagen, la página muestra el título, la categoría y la portada en color. La X y el enlace inferior vuelven a la tarjeta correspondiente. Si el frame contiene enlaces dibujados, hace falta agregar sus destinos por separado.
 
 - Colección Marina Yuszczuk — marina.png
-- Herencia — herencia.png
-- Scholas Ocurrentes — scholas.png
 - Snowball — snowball.png
-- Kantuta — kantuta.png
 - Precursores Georges Méliès — melies.png
 - White Chicks — white-chicks.png
 - Expediente Marta — expediente-marta.png

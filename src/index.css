@@ -147,11 +147,27 @@ main > header:not(.project-header) h1 {
 .project-header.destellos h1 { font-size: clamp(19px, 3.34vw, 48px); }
 .project-header.destellos img { width: clamp(115px, 16vw, 231px); }
 
-.project-header.daze {
+.inset .project-header {
   height: clamp(122px, 17.2223vw, 248px);
   padding: clamp(20px, 4.792vw, 69px) 14% 0 4.166667%;
 }
-.project-header.daze h1 { font-size: clamp(22px, 3.334vw, 48px); }
-.project-header.daze img { width: clamp(115px, 16vw, 231px); }
-[data-project="daze"] .close { top: clamp(32px, 6.46vw, 93px); }
-[data-project="daze"] .poster-link { margin-inline: 4.166667%; }
+.inset .project-header h1 { font-size: clamp(22px, 3.334vw, 48px); }
+.inset .project-header img { width: clamp(115px, 16vw, 231px); }
+.inset .close { top: clamp(32px, 6.46vw, 93px); }
+.inset > :is(.poster-link, img) { width: 91.666667%; margin-inline: auto; }
+.inset .project-header.scholas { height: clamp(122px, 17.848vw, 257px); }
+.inset .project-header.herencia { height: clamp(122px, 17.431vw, 251px); }
+.inset .project-header.kantuta { height: clamp(122px, 17.153vw, 247px); }
+.inset .project-header:is(.scholas, .kantuta) img { clip-path: inset(0 0 0 34%); transform: translateX(-34%); }
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7em;
+  margin: 4.167%;
+  font-size: clamp(12px, 1.4vw, 20px);
+  font-weight: 600;
+  color: black;
+}
+.project-tags span { padding: .5em 1em; border-radius: 2em; background: #f6e6f5; }
+.project-tags span:nth-child(2) { background: #405bff; }
+.project-tags span:nth-child(3) { background: #f395df; }

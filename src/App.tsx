@@ -43,9 +43,17 @@ const mutantesPages = [
 ] as const
 
 const posterDescriptions: Record<string, string> = {
+  kantuta: 'Kantuta — Identidad visual y piezas para redes sociales',
   daze: 'Daze Gin — Identidad visual, tipografía, paleta de colores y aplicaciones de marca',
   destellos: 'Destellos de Belleza — Proyecto de diseño editorial',
   'potencia-bernarda': 'Potencia Bernarda: campaña, afiches, merchandising y prototipo de la aplicación',
+}
+
+const detailTitles: Record<string, string> = {
+  daze: 'Daze Gin',
+  guardianes: 'Nuestros Guardianes | Juego de mesa',
+  mutantes: 'Mutantes | DiEd',
+  herencia: 'Una Historia de Silencio',
 }
 
 function Detail({ project }: { project: Project }) {
@@ -54,14 +62,15 @@ function Detail({ project }: { project: Project }) {
   const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
   const posterAlt = posterDescriptions[id]
   const singlePoster = posterAlt && media.length === 1
-  const showHeader = singlePoster || loopVideos || id === 'raid' || id === 'mutantes'
+  const inset = ['daze', 'scholas', 'kantuta', 'herencia'].includes(id)
+  const showHeader = inset || singlePoster || loopVideos || id === 'raid' || id === 'mutantes'
   return (
-    <main className="detail" data-project={id}>
+    <main className={inset ? 'detail inset' : 'detail'} data-project={id}>
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
       {showHeader && (
         <header className={`project-header ${id}`}>
-          <h1>{id === 'daze' ? 'Daze Gin' : title}{id === 'guardianes' && ' | Juego de mesa'}{id === 'mutantes' && ' | DiEd'} ↘</h1>
-          <img src="./herramientas.png" alt="After Effects, Photoshop e Illustrator" />
+          <h1>{detailTitles[id] ?? title} ↘</h1>
+          <img src="./herramientas.png" alt={['scholas', 'kantuta'].includes(id) ? 'Photoshop e Illustrator' : 'After Effects, Photoshop e Illustrator'} />
         </header>
       )}
       {!showHeader && (!media.length || media[0].video) && (
@@ -92,6 +101,11 @@ function Detail({ project }: { project: Project }) {
           </video>
         )
       })}
+      {inset && id !== 'daze' && (
+        <div className="project-tags">
+          <span>#</span><span>Animación</span><span>Kinetic type</span><span>Tipografía</span>
+        </div>
+      )}
       <a className="back" href={`./#${id}`}>↑ Volver a la galería</a>
     </main>
   )
