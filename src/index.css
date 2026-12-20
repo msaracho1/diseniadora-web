@@ -155,7 +155,7 @@ main > header:not(.project-header) h1 {
 .inset .project-header img { width: clamp(115px, 16vw, 231px); }
 .inset .close { top: clamp(32px, 6.46vw, 93px); }
 .inset > :is(.poster-link, img) { width: 91.666667%; margin-inline: auto; }
-.inset .project-header.scholas { height: clamp(122px, 17.848vw, 257px); }
+.inset .project-header:is(.scholas, .snowball) { height: clamp(122px, 17.848vw, 257px); }
 .inset .project-header.herencia { height: clamp(122px, 17.431vw, 251px); }
 .inset .project-header.kantuta { height: clamp(122px, 17.153vw, 247px); }
 .inset .project-header:is(.scholas, .kantuta) img { clip-path: inset(0 0 0 34%); transform: translateX(-34%); }
@@ -171,3 +171,4 @@ main > header:not(.project-header) h1 {
 .project-tags span { padding: .5em 1em; border-radius: 2em; background: #f6e6f5; }
 .project-tags span:nth-child(2) { background: #405bff; }
 .project-tags span:nth-child(3) { background: #f395df; }
+.project-header.snowball p { margin-top: .75em; font-size: clamp(15px, 1.8vw, 26px); }

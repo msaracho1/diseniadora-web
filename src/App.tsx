@@ -43,6 +43,7 @@ const mutantesPages = [
 ] as const
 
 const posterDescriptions: Record<string, string> = {
+  snowball: 'Snowball — Selección de publicaciones para redes sociales en tres columnas',
   kantuta: 'Kantuta — Identidad visual y piezas para redes sociales',
   daze: 'Daze Gin — Identidad visual, tipografía, paleta de colores y aplicaciones de marca',
   destellos: 'Destellos de Belleza — Proyecto de diseño editorial',
@@ -62,7 +63,7 @@ function Detail({ project }: { project: Project }) {
   const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
   const posterAlt = posterDescriptions[id]
   const singlePoster = posterAlt && media.length === 1
-  const inset = ['daze', 'scholas', 'kantuta', 'herencia'].includes(id)
+  const inset = ['daze', 'scholas', 'kantuta', 'herencia', 'snowball'].includes(id)
   const showHeader = inset || singlePoster || loopVideos || id === 'raid' || id === 'mutantes'
   return (
     <main className={inset ? 'detail inset' : 'detail'} data-project={id}>
@@ -70,7 +71,9 @@ function Detail({ project }: { project: Project }) {
       {showHeader && (
         <header className={`project-header ${id}`}>
           <h1>{detailTitles[id] ?? title} ↘</h1>
-          <img src="./herramientas.png" alt={['scholas', 'kantuta'].includes(id) ? 'Photoshop e Illustrator' : 'After Effects, Photoshop e Illustrator'} />
+          {id === 'snowball' ? <p>{category}</p> : (
+            <img src="./herramientas.png" alt={['scholas', 'kantuta'].includes(id) ? 'Photoshop e Illustrator' : 'After Effects, Photoshop e Illustrator'} />
+          )}
         </header>
       )}
       {!showHeader && (!media.length || media[0].video) && (
@@ -101,7 +104,7 @@ function Detail({ project }: { project: Project }) {
           </video>
         )
       })}
-      {inset && id !== 'daze' && (
+      {['scholas', 'kantuta', 'herencia'].includes(id) && (
         <div className="project-tags">
           <span>#</span><span>Animación</span><span>Kinetic type</span><span>Tipografía</span>
         </div>
