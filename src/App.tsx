@@ -37,7 +37,8 @@ function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
   const muchMusic = id === 'much-music'
-  const showHeader = ['guardianes', 'much-music', 'raid'].includes(id)
+  const bernarda = id === 'potencia-bernarda' && media.length > 0
+  const showHeader = bernarda || ['guardianes', 'much-music', 'raid'].includes(id)
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
@@ -55,6 +56,12 @@ function Detail({ project }: { project: Project }) {
         </article>
       )}
       {media.map(({ src, video, poster }, index) => {
+        if (bernarda && !video) return (
+          <a key={src} className="poster-link" href={src} target="_blank" rel="noopener"
+            aria-label="Ampliar la lámina de Potencia Bernarda en otra pestaña">
+            <img src={src} alt="Potencia Bernarda: campaña, afiches, merchandising y prototipo de la aplicación" />
+          </a>
+        )
         if (!video) return <img key={src} src={src} alt={`${title} — ${category}`} />
         const label = `${title} — Video ${index + 1}`
         if (muchMusic) return <LoopVideo key={src} src={src} poster={poster} label={label} />
