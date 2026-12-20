@@ -12,7 +12,6 @@ Don Satur y Recursive ya tienen su frame. Hasta que llegue cada imagen, la pági
 
 - Colección Marina Yuszczuk — marina.png
 - Herencia — herencia.png
-- Daze Gin Tonic — daze.png
 - Scholas Ocurrentes — scholas.png
 - Snowball — snowball.png
 - Kantuta — kantuta.png

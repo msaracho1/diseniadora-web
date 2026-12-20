@@ -42,18 +42,25 @@ const mutantesPages = [
   [1441, 134, 'Gracias por ver'],
 ] as const
 
+const posterDescriptions: Record<string, string> = {
+  daze: 'Daze Gin — Identidad visual, tipografía, paleta de colores y aplicaciones de marca',
+  destellos: 'Destellos de Belleza — Proyecto de diseño editorial',
+  'potencia-bernarda': 'Potencia Bernarda: campaña, afiches, merchandising y prototipo de la aplicación',
+}
+
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
   const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
-  const singlePoster = ['potencia-bernarda', 'destellos'].includes(id) && media.length === 1
+  const posterAlt = posterDescriptions[id]
+  const singlePoster = posterAlt && media.length === 1
   const showHeader = singlePoster || loopVideos || id === 'raid' || id === 'mutantes'
   return (
-    <main className="detail">
+    <main className="detail" data-project={id}>
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
       {showHeader && (
         <header className={`project-header ${id}`}>
-          <h1>{title}{id === 'guardianes' && ' | Juego de mesa'}{id === 'mutantes' && ' | DiEd'} ↘</h1>
+          <h1>{id === 'daze' ? 'Daze Gin' : title}{id === 'guardianes' && ' | Juego de mesa'}{id === 'mutantes' && ' | DiEd'} ↘</h1>
           <img src="./herramientas.png" alt="After Effects, Photoshop e Illustrator" />
         </header>
       )}
@@ -68,9 +75,7 @@ function Detail({ project }: { project: Project }) {
         if (singlePoster && !video) return (
           <a key={src} className="poster-link" href={src} target="_blank" rel="noopener"
             aria-label={`Ampliar la lámina de ${title} en otra pestaña`}>
-            <img src={src} alt={id === 'destellos'
-              ? 'Destellos de Belleza — Proyecto de diseño editorial'
-              : 'Potencia Bernarda: campaña, afiches, merchandising y prototipo de la aplicación'} />
+            <img src={src} alt={posterAlt} />
           </a>
         )
         if (id === 'mutantes' && !video && mutantesPages[index]) {

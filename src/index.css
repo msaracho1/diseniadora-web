@@ -146,3 +146,12 @@ main > header:not(.project-header) h1 {
 }
 .project-header.destellos h1 { font-size: clamp(19px, 3.34vw, 48px); }
 .project-header.destellos img { width: clamp(115px, 16vw, 231px); }
+
+.project-header.daze {
+  height: clamp(122px, 17.2223vw, 248px);
+  padding: clamp(20px, 4.792vw, 69px) 14% 0 4.166667%;
+}
+.project-header.daze h1 { font-size: clamp(22px, 3.334vw, 48px); }
+.project-header.daze img { width: clamp(115px, 16vw, 231px); }
+[data-project="daze"] .close { top: clamp(32px, 6.46vw, 93px); }
+[data-project="daze"] .poster-link { margin-inline: 4.166667%; }
