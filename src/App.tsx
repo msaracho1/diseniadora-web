@@ -12,25 +12,28 @@ type Project = typeof projects[number]
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
-  const guardianes = id === "guardianes"
+  const muchMusic = id === 'much-music'
+  const showHeader = id === 'guardianes' || muchMusic
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
-      {guardianes && (
-        <header className="guardianes-header">
-          <h1>{title} | Juego de mesa ↘</h1>
+      {showHeader && (
+        <header className={muchMusic ? 'project-header much-music' : 'project-header'}>
+          <h1>{title}{id === 'guardianes' && ' | Juego de mesa'} ↘</h1>
           <img src="./herramientas.png" alt="After Effects, Photoshop e Illustrator" />
         </header>
       )}
-      {(!media.length || media[0].video) && (
+      {!showHeader && (!media.length || media[0].video) && (
         <article>
           <h1>{title} ↘</h1>
           <p>{category}</p>
           {!media.length && <img src={`./portadas/${id}.webp`} alt={title} />}
         </article>
       )}
+      {muchMusic && !media.length && <img className="music-cover" src="./portadas/much-music.webp" alt={title} />}
       {media.map(({ src, video }, index) => video ? (
-        <video key={src} src={src} controls playsInline preload="metadata"
+        <video key={src} src={src} playsInline preload="metadata"
+          autoPlay={muchMusic} muted={muchMusic} loop={muchMusic} controls={!muchMusic}
           aria-label={`${title} — Video ${index + 1}`}>
           <a href={src}>Descargar video</a>
         </video>
