@@ -33,18 +33,27 @@ function LoopVideo({ src, poster, label }: { src: string; poster?: string; label
   return <video ref={ref} poster={poster} muted loop playsInline aria-label={label} />
 }
 
+const mutantesPages = [
+  [1440, 1080, 'Portada del libro Mutantes'],
+  [1440, 1932, 'Encuadernación y páginas interiores'],
+  [1440, 5286, 'Apertura y primeras composiciones editoriales'],
+  [1441, 5751, 'Secuencia fotográfica y dobles páginas'],
+  [1441, 8669, 'Composiciones finales y créditos'],
+  [1441, 134, 'Gracias por ver'],
+] as const
+
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
   const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
   const singlePoster = ['potencia-bernarda', 'destellos'].includes(id) && media.length === 1
-  const showHeader = singlePoster || loopVideos || id === 'raid'
+  const showHeader = singlePoster || loopVideos || id === 'raid' || id === 'mutantes'
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
       {showHeader && (
         <header className={`project-header ${id}`}>
-          <h1>{title}{id === 'guardianes' && ' | Juego de mesa'} ↘</h1>
+          <h1>{title}{id === 'guardianes' && ' | Juego de mesa'}{id === 'mutantes' && ' | DiEd'} ↘</h1>
           <img src="./herramientas.png" alt="After Effects, Photoshop e Illustrator" />
         </header>
       )}
@@ -64,6 +73,11 @@ function Detail({ project }: { project: Project }) {
               : 'Potencia Bernarda: campaña, afiches, merchandising y prototipo de la aplicación'} />
           </a>
         )
+        if (id === 'mutantes' && !video && mutantesPages[index]) {
+          const [width, height, alt] = mutantesPages[index]
+          return <img key={src} src={src} width={width} height={height} alt={alt}
+            loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+        }
         if (!video) return <img key={src} src={src} alt={`${title} — ${category}`} />
         const label = `${title} — Video ${index + 1}`
         if (loopVideos) return <LoopVideo key={src} src={src} poster={poster} label={label} />

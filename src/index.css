@@ -133,6 +133,7 @@ main > header:not(.project-header) h1 {
   margin-top: min(1.8vw, 26px);
 }
 .project-header.much-music,
+.project-header.mutantes,
 .project-header.potencia-bernarda { height: clamp(138px, 23.26vw, 335px); }
 .project-header.sombra,
 .project-header.raid { height: clamp(138px, 21.94444vw, 316px); }
