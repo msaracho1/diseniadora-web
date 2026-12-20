@@ -29,7 +29,8 @@ export function projectMedia(id: string) {
       const match = path.match(/^\.\/proyectos\/(.+?)(?:\.(\d+))?\.(\w+)$/)
       if (!match || match[1] !== id) return []
       const video = ['mp4', 'webm'].includes(match[3])
-      return [{ src, video, order: Number(match[2] ?? 0) }]
+      const poster = video ? files[path.replace(/\.\w+$/, '.poster.jpg')] : undefined
+      return [{ src, video, poster, order: Number(match[2] ?? 0) }]
     })
     .sort((a, b) => a.order - b.order || Number(a.video) - Number(b.video))
 }

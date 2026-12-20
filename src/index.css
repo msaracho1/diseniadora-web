@@ -133,6 +133,5 @@ main > header:not(.project-header) h1 {
   margin-top: min(1.8vw, 26px);
 }
 .project-header.much-music { height: clamp(138px, 23.26vw, 335px); }
-.music-cover { max-width: 415px; margin: auto; }
-.detail video[autoplay] { max-height: none; }
-.detail video[autoplay]::-webkit-media-controls-start-playback-button { display: none; }
+.detail video[loop] { max-height: none; }
+.detail video[loop]::-webkit-media-controls-start-playback-button { display: none; }

@@ -10,7 +10,6 @@ Para completar cada detalle exportá el frame completo de Figma a 1440 px de anc
 
 Don Satur y Recursive ya tienen su frame. Hasta que llegue cada imagen, la página muestra el título, la categoría y la portada en color. La X y el enlace inferior vuelven a la tarjeta correspondiente. Si el frame contiene enlaces dibujados, hace falta agregar sus destinos por separado.
 
-- Much Music — much-music.png
 - Potencia Bernarda — potencia-bernarda.png
 - Sombra Sushi — sombra.png
 - Raid Stream — raid.png

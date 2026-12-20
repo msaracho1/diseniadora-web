@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react"
+import { useEffect, useLayoutEffect, useRef } from "react"
 import '@fontsource-variable/montserrat'
 import { projectMedia, projects } from './projects'
 
@@ -8,6 +8,30 @@ const categories = [
 ]
 
 type Project = typeof projects[number]
+
+function LoopVideo({ src, poster, label }: { src: string; poster?: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        video.pause()
+        return
+      }
+      if (!video.src) video.src = src
+      video.play().catch(() => {
+        // Keep the poster visible if the browser blocks autoplay.
+      })
+    }, { rootMargin: '200px 0px' })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [src])
+
+  return <video ref={ref} poster={poster} muted loop playsInline aria-label={label} />
+}
 
 function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
@@ -30,16 +54,16 @@ function Detail({ project }: { project: Project }) {
           {!media.length && <img src={`./portadas/${id}.webp`} alt={title} />}
         </article>
       )}
-      {muchMusic && !media.length && <img className="music-cover" src="./portadas/much-music.webp" alt={title} />}
-      {media.map(({ src, video }, index) => video ? (
-        <video key={src} src={src} playsInline preload="metadata"
-          autoPlay={muchMusic} muted={muchMusic} loop={muchMusic} controls={!muchMusic}
-          aria-label={`${title} — Video ${index + 1}`}>
-          <a href={src}>Descargar video</a>
-        </video>
-      ) : (
-        <img key={src} src={src} alt={`${title} — ${category}`} />
-      ))}
+      {media.map(({ src, video, poster }, index) => {
+        if (!video) return <img key={src} src={src} alt={`${title} — ${category}`} />
+        const label = `${title} — Video ${index + 1}`
+        if (muchMusic) return <LoopVideo key={src} src={src} poster={poster} label={label} />
+        return (
+          <video key={src} src={src} playsInline preload="metadata" controls aria-label={label}>
+            <a href={src}>Descargar video</a>
+          </video>
+        )
+      })}
       <a className="back" href={`./#${id}`}>↑ Volver a la galería</a>
     </main>
   )
