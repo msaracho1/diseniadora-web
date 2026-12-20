@@ -139,3 +139,9 @@ main > header:not(.project-header) h1 {
 .detail video[loop] { max-height: none; }
 .detail video[loop]::-webkit-media-controls-start-playback-button { display: none; }
 .poster-link { cursor: zoom-in; }
+.project-header.destellos {
+  height: clamp(138px, 22.153vw, 319px);
+  padding-left: 4.167%;
+}
+.project-header.destellos h1 { font-size: clamp(19px, 3.34vw, 48px); }
+.project-header.destellos img { width: clamp(115px, 16vw, 231px); }

@@ -37,8 +37,8 @@ function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
   const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
-  const bernarda = id === 'potencia-bernarda' && media.length > 0
-  const showHeader = bernarda || loopVideos || id === 'raid'
+  const singlePoster = ['potencia-bernarda', 'destellos'].includes(id) && media.length === 1
+  const showHeader = singlePoster || loopVideos || id === 'raid'
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
@@ -56,10 +56,12 @@ function Detail({ project }: { project: Project }) {
         </article>
       )}
       {media.map(({ src, video, poster }, index) => {
-        if (bernarda && !video) return (
+        if (singlePoster && !video) return (
           <a key={src} className="poster-link" href={src} target="_blank" rel="noopener"
-            aria-label="Ampliar la lámina de Potencia Bernarda en otra pestaña">
-            <img src={src} alt="Potencia Bernarda: campaña, afiches, merchandising y prototipo de la aplicación" />
+            aria-label={`Ampliar la lámina de ${title} en otra pestaña`}>
+            <img src={src} alt={id === 'destellos'
+              ? 'Destellos de Belleza — Proyecto de diseño editorial'
+              : 'Potencia Bernarda: campaña, afiches, merchandising y prototipo de la aplicación'} />
           </a>
         )
         if (!video) return <img key={src} src={src} alt={`${title} — ${category}`} />
