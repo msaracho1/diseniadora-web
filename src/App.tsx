@@ -1,3 +1,4 @@
+import { Guardianes } from "./Guardianes"
 import { useLayoutEffect } from "react"
 import '@fontsource-variable/montserrat'
 import { projectMedia, projects } from './projects'
@@ -19,9 +20,10 @@ function Detail({ project }: { project: Project }) {
         <article>
           <h1>{title} ↘</h1>
           <p>{category}</p>
-          {!media.length && <img src={`./portadas/${id}.webp`} alt={title} />}
+          {!media.length && id !== 'guardianes' && <img src={`./portadas/${id}.webp`} alt={title} />}
         </article>
       )}
+      {!media.length && id === 'guardianes' && <Guardianes />}
       {media.map(({ src, video }, index) => video ? (
         <video key={src} src={src} controls playsInline preload="metadata"
           aria-label={`${title} — Video ${index + 1}`}>
