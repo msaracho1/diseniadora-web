@@ -1,13 +1,48 @@
-import { useEffect, useLayoutEffect, useRef } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import '@fontsource-variable/montserrat'
-import { projectMedia, projects } from './projects'
+import { filters, programs, projectMedia, projects, type Filter, type Project } from './projects'
 
 const categories = [
   "Identidad Visual", "Diseño UX/UI", "Animación", "Redes Sociales",
   "Ilustración", "Diseño Editorial", "Packaging",
 ]
 
-type Project = typeof projects[number]
+function Arrow() {
+  return <svg className="arrow" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M3 3L28 28M28 3V28H3" stroke="currentColor" strokeWidth="5" fill="none" />
+  </svg>
+}
+
+const filterRows: (Filter | null)[][] = [
+  [null, 'graphic', 'ux', 'illustration'],
+  ['identity', 'social', 'prototype'],
+  ['type', null, 'web', 'animation'],
+  ['editing', 'ads', 'packaging'],
+]
+
+function GalleryFilters({ active, select }: { active: Filter | null; select: (key: Filter | null) => void }) {
+  return (
+    <div className="intro">
+      <a href="#galeria" className="intro-title">Conocé <Arrow /><br />mis proyectos</a>
+      <div role="group" aria-label="Filtrar proyectos" className="filters">
+        {filterRows.map((row, i) => (
+          <div className="filter-row" key={i}>
+            {row.map(key => (
+              <button key={key ?? 'all'} data-filter={key}
+                aria-label={key ? undefined : 'Mostrar todos los proyectos'}
+                title={key ? undefined : 'Mostrar todos los proyectos'}
+                aria-pressed={key ? active === key : undefined}
+                onClick={() => select(active === key ? null : key)}>
+                {key ? filters[key] : '#'}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+      <a className="intro-link" href="#galeria">Diseño que comunica, conecta y destaca ¿Comenzamos?</a>
+    </div>
+  )
+}
 
 function LoopVideo({ src, poster, label }: { src: string; poster?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null)
@@ -51,38 +86,35 @@ const posterDescriptions: Record<string, string> = {
 }
 
 const detailTitles: Record<string, string> = {
+  'don-satur': 'Campaña Don Satur',
   daze: 'Daze Gin',
   guardianes: 'Nuestros Guardianes | Juego de mesa',
   mutantes: 'Mutantes | DiEd',
   herencia: 'Una Historia de Silencio',
 }
 
-function Detail({ project }: { project: Project }) {
+function Detail({ project, query }: { project: Project; query: string }) {
   const { id, title, category } = project
   const media = projectMedia(id)
   const loopVideos = ['much-music', 'guardianes', 'sombra'].includes(id)
   const posterAlt = posterDescriptions[id]
   const singlePoster = posterAlt && media.length === 1
   const inset = ['daze', 'scholas', 'kantuta', 'herencia', 'snowball'].includes(id)
-  const showHeader = inset || singlePoster || loopVideos || id === 'raid' || id === 'mutantes'
+  const back = `./${query}#${id}`
   return (
     <main className={inset ? 'detail inset' : 'detail'} data-project={id}>
-      <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
-      {showHeader && (
-        <header className={`project-header ${id}`}>
-          <h1>{detailTitles[id] ?? title} ↘</h1>
-          {id === 'snowball' ? <p>{category}</p> : (
-            <img src="./herramientas.png" alt={['scholas', 'kantuta'].includes(id) ? 'Photoshop e Illustrator' : 'After Effects, Photoshop e Illustrator'} />
-          )}
-        </header>
-      )}
-      {!showHeader && (!media.length || media[0].video) && (
-        <article>
-          <h1>{title} ↘</h1>
-          <p>{category}</p>
-          {!media.length && <img src={`./portadas/${id}.webp`} alt={title} />}
-        </article>
-      )}
+      <a className="close" href={back} aria-label="Volver a la galería">×</a>
+      <header className={`project-header ${id}`}>
+        <h1>{detailTitles[id] ?? title} <Arrow /></h1>
+        <ul className="tools" aria-label="Programas">
+          {project.tools.map(tool => (
+            <li key={tool} data-tool={tool} title={programs[tool]} aria-label={programs[tool]}>
+              {tool}
+            </li>
+          ))}
+        </ul>
+      </header>
+      {!media.length && <article><img src={`./portadas/${id}.webp`} alt={title} /></article>}
       {media.map(({ src, video, poster }, index) => {
         if (id === 'recursive') {
           if (!video) return (
@@ -97,6 +129,9 @@ function Detail({ project }: { project: Project }) {
             </div>
           )
         }
+        if (id === 'don-satur' && !video) return (
+          <div key={src} className="don-art"><img src={src} alt="Campaña Mundialista de Don Satur para redes sociales" /></div>
+        )
         if (singlePoster && !video) return (
           <a key={src} className="poster-link" href={src} target="_blank" rel="noopener"
             aria-label={`Ampliar la lámina de ${title} en otra pestaña`}>
@@ -119,10 +154,10 @@ function Detail({ project }: { project: Project }) {
       })}
       {['scholas', 'kantuta', 'herencia'].includes(id) && (
         <div className="project-tags">
-          <span>#</span><span>Animación</span><span>Kinetic type</span><span>Tipografía</span>
+          <span>#</span>{project.filters.map(key => <span key={key}>{filters[key]}</span>)}
         </div>
       )}
-      <a className="back" href={`./#${id}`}>↑ Volver a la galería</a>
+      <a className="back" href={back}>↑ Volver a la galería</a>
     </main>
   )
 }
@@ -132,9 +167,19 @@ export default function App() {
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [])
 
-  const id = new URLSearchParams(location.search).get('proyecto')
+  const params = new URLSearchParams(location.search)
+  const [active, setActive] = useState(() =>
+    filterRows.flat().find(key => key === params.get('filtro')) ?? null)
+  const visible = active ? projects.filter(item => item.filters.includes(active)) : projects
+  const query = active ? `?filtro=${active}` : ''
+  function select(key: Filter | null) {
+    setActive(key)
+    history.replaceState(null, '', key ? `?filtro=${key}` : location.pathname)
+  }
+
+  const id = params.get('proyecto')
   const project = projects.find(item => item.id === id)
-  if (project) return <><title>{project.title} | Portfolio</title><Detail project={project} /></>
+  if (project) return <><title>{project.title} | Portfolio</title><Detail project={project} query={visible.includes(project) ? query : ''} /></>
 
   return (
     <main>
@@ -150,15 +195,16 @@ export default function App() {
             ))}
           </div>
         </div>
-        <a href="#galeria" className="intro">
-          <img src="./intro.webp" alt="Conocé mis proyectos de diseño gráfico, identidad visual, UX/UI, redes sociales, ilustración, animación y packaging" />
-        </a>
+        <GalleryFilters active={active} select={select} />
       </header>
       <section id="galeria">
         <h2><img src="./galeria.webp" alt="Galería" /></h2>
+        <div aria-live="polite" className="results">
+          {active && <button onClick={() => select(null)}>{filters[active]} · {visible.length} × <span>Ver todos</span></button>}
+        </div>
         <div className="grid">
-          {projects.map(({ id, title, category }) => (
-            <a className="card" key={id} id={id} href={`?proyecto=${id}`}>
+          {visible.map(({ id, title, category }) => (
+            <a className="card" key={id} id={id} href={`?proyecto=${id}${active ? '&filtro=' + active : ''}`}>
               <img loading="lazy" width="415" height="248" src={`./portadas/${id}.webp`} alt="" />
               <div className="caption">
                 <div><h3>{title}</h3>{category}</div>

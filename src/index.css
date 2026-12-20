@@ -39,7 +39,7 @@ h3 { font-size: 1.1em; font-weight: 500; }
 .detail video { display: block; width: 100%; max-height: 90vh; object-fit: contain; }
 .close {
   position: absolute;
-  top: min(9.6vw,138px);
+  top: clamp(38px,9.6vw,138px);
   right: 5.8%;
   display: grid;
   place-items: center;
@@ -119,8 +119,8 @@ main > header:not(.project-header) h1 {
 
 .project-header {
   box-sizing: border-box;
-  height: clamp(138px, 21.6vw, 311px);
-  padding: min(8.26vw, 119px) 14% 0 5.9%;
+  min-height: clamp(138px, 21.6vw, 311px);
+  padding: min(8.26vw, 119px) 17% 20px 5.9%;
 }
 .project-header h1 {
   aspect-ratio: auto;
@@ -128,37 +128,30 @@ main > header:not(.project-header) h1 {
   line-height: 1.1;
   font-weight: 600;
 }
-.project-header img {
-  width: clamp(115px, 15.5vw, 223px);
-  margin-top: min(1.8vw, 26px);
-}
 .project-header.much-music,
 .project-header.mutantes,
-.project-header.potencia-bernarda { height: clamp(138px, 23.26vw, 335px); }
+.project-header.potencia-bernarda { min-height: clamp(138px, 23.26vw, 335px); }
 .project-header.sombra,
-.project-header.raid { height: clamp(138px, 21.94444vw, 316px); }
+.project-header.raid { min-height: clamp(138px, 21.94444vw, 316px); }
 .detail video[loop] { max-height: none; }
 .detail video[loop]::-webkit-media-controls-start-playback-button { display: none; }
 .poster-link { cursor: zoom-in; }
 .project-header.destellos {
-  height: clamp(138px, 22.153vw, 319px);
+  min-height: clamp(138px, 22.153vw, 319px);
   padding-left: 4.167%;
 }
 .project-header.destellos h1 { font-size: clamp(19px, 3.34vw, 48px); }
-.project-header.destellos img { width: clamp(115px, 16vw, 231px); }
 
 .inset .project-header {
-  height: clamp(122px, 17.2223vw, 248px);
-  padding: clamp(20px, 4.792vw, 69px) 14% 0 4.166667%;
+  min-height: clamp(122px, 17.2223vw, 248px);
+  padding: clamp(20px, 4.792vw, 69px) 17% 20px 4.166667%;
 }
 .inset .project-header h1 { font-size: clamp(22px, 3.334vw, 48px); }
-.inset .project-header img { width: clamp(115px, 16vw, 231px); }
 .inset .close { top: clamp(32px, 6.46vw, 93px); }
 .inset > :is(.poster-link, img) { width: 91.666667%; margin-inline: auto; }
-.inset .project-header:is(.scholas, .snowball) { height: clamp(122px, 17.848vw, 257px); }
-.inset .project-header.herencia { height: clamp(122px, 17.431vw, 251px); }
-.inset .project-header.kantuta { height: clamp(122px, 17.153vw, 247px); }
-.inset .project-header:is(.scholas, .kantuta) img { clip-path: inset(0 0 0 34%); transform: translateX(-34%); }
+.inset .project-header:is(.scholas, .snowball) { min-height: clamp(122px, 17.848vw, 257px); }
+.inset .project-header.herencia { min-height: clamp(122px, 17.431vw, 251px); }
+.inset .project-header.kantuta { min-height: clamp(122px, 17.153vw, 247px); }
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -171,10 +164,10 @@ main > header:not(.project-header) h1 {
 .project-tags span { padding: .5em 1em; border-radius: 2em; background: #f6e6f5; }
 .project-tags span:nth-child(2) { background: #405bff; }
 .project-tags span:nth-child(3) { background: #f395df; }
-.project-header.snowball p { margin-top: .75em; font-size: clamp(15px, 1.8vw, 26px); }
 
 /* The 1440 × 2278 artwork includes the cover and the video backdrop. */
-.recursive-cover { aspect-ratio: 1440 / 1398; overflow: hidden; }
+.recursive-cover { aspect-ratio: 1440 / 1084; overflow: hidden; }
+.recursive-cover img { margin-top: -21.805556%; }
 .recursive-stage {
   --player-width: clamp(31%, min(46svh, 446px), 76%);
   padding-block: calc(var(--player-width) * 0.097);
@@ -186,4 +179,78 @@ main > header:not(.project-header) h1 {
   margin-inline: auto;
   aspect-ratio: 9 / 16;
   max-height: none;
+}
+
+/* The original exports include a 316px header for Don Satur and 314px for Recursive. */
+.don-art { aspect-ratio: 1440 / 2810; overflow: hidden; }
+.don-art img { margin-top: -21.944444%; }
+.arrow { width: .74em; vertical-align: baseline; }
+.project-header h1 { text-wrap: balance; }
+.tools {
+  display: flex;
+  gap: .32em;
+  list-style: none;
+  padding: 0;
+  margin: .4em 0 0;
+  font-size: clamp(30px, 4.45vw, 64px);
+}
+.tools li {
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  aspect-ratio: 1;
+  color: #28232b;
+  background: #f4e2f3;
+  font-size: .6em;
+  font-weight: 700;
+  clip-path: polygon(50% 0,62% 3%,70% 9%,81% 11%,89% 19%,91% 30%,97% 38%,100% 50%,97% 62%,91% 70%,89% 81%,81% 89%,70% 91%,62% 97%,50% 100%,38% 97%,30% 91%,19% 89%,11% 81%,9% 70%,3% 62%,0 50%,3% 38%,9% 30%,11% 19%,19% 11%,30% 9%,38% 3%);
+}
+.tools :is([data-tool="Ae"],[data-tool="Pr"]) { background: #405bf5; color: #f4e2f3; }
+.tools :is([data-tool="Ai"],[data-tool="Id"]) { background: #f395df; color: #311829; }
+.tools [data-tool="Figma"] { font-size: .27em; width: 3.67em; }
+
+.intro { container-type: inline-size; color: #f4e2f3; }
+.intro-title {
+  width: fit-content;
+  font-size: 6.4cqw;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0 0 6.5% .5%;
+  text-transform: uppercase;
+}
+.intro-title .arrow { float: right; margin-top: .15em; }
+.filters, .filter-row { display: flex; gap: 2cqw; }
+.filters { flex-direction: column; }
+button { cursor: pointer; font: inherit; border: 0; }
+.filters button, .intro-link, .results button {
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 3.27cqw;
+  line-height: 1.2;
+  padding: .31em .89em;
+  color: black;
+  background: #f4e2f3;
+}
+.filters button:not([data-filter]) { padding-inline: .68em; }
+.filters :is([data-filter="graphic"],[data-filter="prototype"],[data-filter="type"],[data-filter="ads"]) { background: #405bf5; }
+.filters :is([data-filter="ux"],[data-filter="identity"],[data-filter="web"],[data-filter="packaging"]) { background: #f395df; }
+.filters button[aria-pressed="true"], button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.filters button[aria-pressed="true"] { background: black; color: white; }
+button:hover { box-shadow: inset 0 0 0 2px currentColor; }
+.intro-link {
+  margin-top: 2%;
+  text-align: center;
+  padding-inline: 0;
+  background: transparent;
+  color: inherit;
+  border: max(1px,.3cqw) solid;
+}
+.results button { font-size: clamp(14px,1.4vw,20px); margin-bottom: 2rem; }
+.results span { margin-left: .5em; }
+@media (max-width: 560px) {
+  .intro-title { font-size: max(22px,6.4cqw); }
+  .filters { flex-flow: row wrap; gap: 9px; }
+  .filter-row { display: contents; }
+  .filters button, .intro-link { font-size: 14px; padding: .55em .8em; }
+  .intro-link { margin-top: 12px; }
 }
