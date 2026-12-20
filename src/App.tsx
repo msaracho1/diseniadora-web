@@ -53,9 +53,9 @@ export default function App() {
 
   return (
     <main>
-      <title>Portfolio 2026</title>
+      <title> Diseñadora Grafica - Camila Escobar</title>
       <header>
-        <h1><img src="./portfolio.webp" alt="Portfolio 2026" /></h1>
+        <h1><img src="./portfolio.webp" alt="Diseñadora Grafica - Camila Escobar" /></h1>
         <div className="ribbon">
           <div className="ribbon-track">
             {Array.from({ length: 4 }, (_, i) => (
