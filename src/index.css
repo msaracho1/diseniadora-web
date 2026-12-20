@@ -70,3 +70,48 @@ article img { max-width: 830px; margin: auto; }
 @media (prefers-reduced-motion: reduce) {
   .card img { transition: none; }
 }
+
+/* El archivo original incluye la franja estática debajo del título. */
+header h1 {
+  aspect-ratio: 1440 / 241;
+  overflow: hidden;
+}
+.ribbon {
+  overflow: hidden;
+  color: white;
+  font: clamp(13px, 1.3vw, 19px)/1.2 'Courier New', monospace;
+}
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: slide 36s linear infinite;
+}
+.ribbon-group {
+  position: relative;
+  --stripe: #f395df;
+  display: flex;
+  align-items: center;
+  height: 2.25em;
+  padding-inline: 1.4em;
+  background: linear-gradient(90deg, #9a79f5, var(--stripe) 5% 95%, #9a79f5);
+}
+.ribbon-group:nth-child(even) { --stripe: #405bff; }
+.ribbon-group span + span::before {
+  content: '✽';
+  margin-inline: 1.3em;
+}
+.ribbon-group::before {
+  content: "✽";
+  position: absolute;
+  left: 0;
+  font-size: 1.4em;
+  transform: translateX(-50%);
+}
+@keyframes slide {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon { overflow-x: auto; }
+  .ribbon-track { animation: none; }
+  .ribbon-group[aria-hidden="true"] { display: none; }
+}

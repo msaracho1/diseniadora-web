@@ -2,6 +2,11 @@ import { useLayoutEffect } from "react"
 import '@fontsource-variable/montserrat'
 import { details, projects } from './projects'
 
+const categories = [
+  "Identidad Visual", "Diseño UX/UI", "Animación", "Redes Sociales",
+  "Ilustración", "Diseño Editorial", "Packaging",
+]
+
 type Project = typeof projects[number]
 
 function Detail({ project }: { project: Project }) {
@@ -36,6 +41,15 @@ export default function App() {
       <title>Portfolio 2026</title>
       <header>
         <h1><img src="./portfolio.webp" alt="Portfolio 2026" /></h1>
+        <div className="ribbon">
+          <div className="ribbon-track">
+            {Array.from({ length: 4 }, (_, i) => (
+              <div className="ribbon-group" key={i} aria-hidden={i > 0}>
+                {categories.map(category => <span key={category}>{category}</span>)}
+              </div>
+            ))}
+          </div>
+        </div>
         <a href="#galeria" className="intro">
           <img src="./intro.webp" alt="Conocé mis proyectos de diseño gráfico, identidad visual, UX/UI, redes sociales, ilustración, animación y packaging" />
         </a>
