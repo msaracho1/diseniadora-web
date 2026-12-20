@@ -12,7 +12,6 @@ Don Satur y Recursive ya tienen su frame. Hasta que llegue cada imagen, la pági
 
 - Potencia Bernarda — potencia-bernarda.png
 - Sombra Sushi — sombra.png
-- Raid Stream — raid.png
 - Mutantes — mutantes.png
 - Destellos de Belleza — destellos.png
 - Colección Marina Yuszczuk — marina.png

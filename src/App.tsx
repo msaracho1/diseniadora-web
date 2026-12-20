@@ -37,12 +37,12 @@ function Detail({ project }: { project: Project }) {
   const { id, title, category } = project
   const media = projectMedia(id)
   const muchMusic = id === 'much-music'
-  const showHeader = id === 'guardianes' || muchMusic
+  const showHeader = ['guardianes', 'much-music', 'raid'].includes(id)
   return (
     <main className="detail">
       <a className="close" href={`./#${id}`} aria-label="Volver a la galería">×</a>
       {showHeader && (
-        <header className={muchMusic ? 'project-header much-music' : 'project-header'}>
+        <header className={`project-header ${id}`}>
           <h1>{title}{id === 'guardianes' && ' | Juego de mesa'} ↘</h1>
           <img src="./herramientas.png" alt="After Effects, Photoshop e Illustrator" />
         </header>
